@@ -2,7 +2,7 @@ Summary:	Complex error function library
 Summary(pl.UTF-8):	Biblioteka zespolonej funkcji błędu
 Name:		libcerf
 Version:	3.3
-Release:	1
+Release:	2
 License:	MIT
 Group:		Libraries
 #Source0Download: https://jugit.fz-juelich.de/mlz/libcerf/-/tags
