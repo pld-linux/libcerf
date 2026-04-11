@@ -9,8 +9,9 @@ Group:		Libraries
 Source0:	https://jugit.fz-juelich.de/mlz/libcerf/-/archive/v%{version}/%{name}-v%{version}.tar.gz
 # Source0-md5:	dcf920570c424955ab78bcbc1c0dc5b4
 URL:		https://jugit.fz-juelich.de/mlz/libcerf
-BuildRequires:	cmake >= 3.6
-BuildRequires:	gcc >= 1:3.2
+BuildRequires:	cmake >= 3.20
+BuildRequires:	gcc >= 6:4.7
+BuildRequires:	libstdc++-devel >= 6:7
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -35,11 +36,9 @@ Pliki nagłówkowe biblioteki libcerf.
 %setup -q -n %{name}-v%{version}
 
 %build
-install -d build
-cd build
-%cmake ..
+%cmake -B build
 
-%{__make}
+%{__make} -C build
 
 %install
 rm -rf $RPM_BUILD_ROOT
@@ -47,8 +46,8 @@ rm -rf $RPM_BUILD_ROOT
 %{__make} -C build install \
 	DESTDIR=$RPM_BUILD_ROOT
 
-# keep docs in package sections below
-%{__rm} -rf $RPM_BUILD_ROOT%{_docdir}/html
+# HTML version of man pages
+%{__rm} -r $RPM_BUILD_ROOT%{_docdir}/html
 
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -59,18 +58,18 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc CHANGELOG LICENSE README.md
-%attr(755,root,root) %{_libdir}/libcerf.so.*.*
-%attr(755,root,root) %{_libdir}/libcerfcpp.so.*.*
-%attr(755,root,root) %ghost %{_libdir}/libcerf.so.3
-%attr(755,root,root) %ghost %{_libdir}/libcerfcpp.so.3
+%{_libdir}/libcerf.so.*.*
+%ghost %{_libdir}/libcerf.so.3
+%{_libdir}/libcerfcpp.so.*.*
+%ghost %{_libdir}/libcerfcpp.so.3
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libcerf.so
-%attr(755,root,root) %{_libdir}/libcerfcpp.so
+%{_libdir}/libcerf.so
+%{_libdir}/libcerfcpp.so
 %{_includedir}/cerf.h
 %{_pkgconfigdir}/libcerf.pc
-%{_libdir}/cmake/cerf/*
+%{_libdir}/cmake/cerf
 %{_mandir}/man3/cdawson.3*
 %{_mandir}/man3/cerf.3*
 %{_mandir}/man3/cerfc.3*
